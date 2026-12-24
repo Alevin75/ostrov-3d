@@ -576,7 +576,6 @@
   scene.add(fence);
   var FENCE_H = 1.5, BOARD_W = 0.1, BOARD_T = 0.026, STEP = 0.18;
   var FENCE_X = 7.2, Z_FROM = -4.4, Z_TO = 16.8;   // боковые отрезки — до общей дороги
-  var GAZ_Z = 10.4;                                // конец беседки — здесь перекладина Г
 
   // отрезок заборчика между двумя точками (столбы через 2 м, 2 лаги, доска 25x100)
   function fenceLine(x1, z1, x2, z2) {
@@ -603,7 +602,6 @@
   fenceLine(-FENCE_X, Z_FROM, -FENCE_X, Z_TO);   // левый отрезок (со стороны общей дороги)
   fenceLine(-FENCE_X, Z_FROM, -FENCE_X, Z_TO);        // левый боковой отрезок
   fenceLine(FENCE_X, Z_FROM, FENCE_X, Z_TO);          // правый боковой отрезок
-  fenceLine(-FENCE_X, GAZ_Z, -1.8, GAZ_Z);            // буквой Г: вбок под беседку, до её края
 
   /* ---------------- машина на парковке ---------------- */
   var car = new THREE.Group();

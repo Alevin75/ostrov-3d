@@ -602,6 +602,7 @@
   fenceLine(-FENCE_X, Z_FROM, -FENCE_X, Z_TO);   // левый отрезок (со стороны общей дороги)
   fenceLine(-FENCE_X, Z_FROM, -FENCE_X, Z_TO);        // левый боковой отрезок
   fenceLine(FENCE_X, Z_FROM, FENCE_X, Z_TO);          // правый боковой отрезок
+  fenceLine(-FENCE_X, Z_TO, 0, Z_TO);                 // по красной линии: от левого бокового до середины участка
 
   /* ---------------- машина на парковке ---------------- */
   var car = new THREE.Group();
@@ -637,10 +638,12 @@
     c2.rotation.y = Math.PI;
     scene.add(c2);
     var f2 = fence.clone(true);
-    f2.children.forEach(function (ch) {                 // зеркалим заборчик по оси берега
-      ch.position.x = -ch.position.x;
-      ch.rotation.y = -ch.rotation.y;
-    });
+    if (mir === -1) {                                   // зеркалим только вместе с самим домиком
+      f2.children.forEach(function (ch) {
+        ch.position.x = -ch.position.x;
+        ch.rotation.y = -ch.rotation.y;
+      });
+    }
     f2.position.x = dx;
     scene.add(f2);
   });
